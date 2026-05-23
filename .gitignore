@@ -1,0 +1,122 @@
+# pylon-lease .gitignore
+# started from the python template and then kept adding stuff as i broke things
+# last updated after the prod incident lol (you know which one)
+
+# === python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# virtual envs — DO NOT commit these again Roshan I swear to god
+venv/
+env/
+ENV/
+.venv/
+.env.local
+virtualenv/
+.virtualenvs/
+
+# === secrets / config — serio no toques esto ===
+.env
+.env.*
+!.env.example
+config/secrets.yml
+config/local.yml
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service_account*.json
+# Fatima said to add this after CR-2291
+tower_valuation_keys.json
+fcc_api_creds*
+
+# === IDE garbage ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# === OS junk ===
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# === test / coverage ===
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# === jupyter (Anton uses these for the valuation modeling, don't ask) ===
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# === logs — these get huge, learned the hard way ===
+logs/
+*.log
+*.log.*
+log/
+celery_beat_schedule
+
+# === database local stuff ===
+*.sqlite3
+*.db
+local_leases.json
+# TODO: this file keeps reappearing, figure out why (#441)
+lease_cache_debug.pkl
+*.pkl
+
+# === build / deploy ===
+.terraform/
+*.tfstate
+*.tfstate.backup
+.serverless/
+cdk.out/
+*.zip
+
+# === misc project specific ===
+counter_offer_drafts/
+raw_fcc_data/
+appraisal_exports/
+# не удалять — нужно для отладки на prod (но и не коммитить)
+debug_tower_dump*.json
+scratchpad/
+tmp/
+temp/
